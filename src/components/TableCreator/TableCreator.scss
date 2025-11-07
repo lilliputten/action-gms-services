@@ -1,107 +1,163 @@
+@use 'sass:color';
 @use '/src/styles/colors' as *;
 
 .table-creator {
+  $gap: 30px;
+
   .downloadButton {
     display: block;
     text-align: center;
-    margin-left: 10px;
+    margin: $gap 0;
+    // padding: 20px;
     outline: none;
     border: none;
-    background-color: $color_blue_primary;
-    width: calc(100% - 10px);
-    margin-top: 20px;
-    color: white;
-    padding: 20px;
-    font-size: 18px;
     border-radius: 12px;
-    transition: all 250ms ease-in-out;
+    transition: all 250ms;
     text-decoration: none;
 
-    &:hover {
-      filter: brightness(1.1);
-      cursor: pointer;
+    // Default: inactive
+    background-color: #ddd;
+    color: #666;
+    opacity: 0.3;
+
+    .button-content {
+      // font-size: 18px;
+      font-size: clamp(12px, 1.5vw, 18px);
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+      // margin: 0 auto;
+      padding: 1em;
+      transition: all 250ms;
+
+      &,
+      span {
+        user-select: none;
+      }
+
+      .icon {
+        position: relative;
+
+        * {
+          transition: all 500ms;
+          user-select: none;
+        }
+
+        .loading {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+        }
+      }
+
+      &:not(.loading) .loading,
+      &.loading .download {
+        opacity: 0;
+      }
+
+      &.disabled {
+        opacity: 0.5;
+      }
     }
+
+    &:not(.disabled) {
+      background-color: $color_blue_primary;
+      color: white;
+      opacity: 1;
+    }
+
+    &:hover {
+      filter: brightness(0.9);
+    }
+
+    &:focus-visible,
+    &:active {
+      filter: brightness(0.8);
+    }
+  }
+
+  h1 {
+    text-align: center;
+    margin-top: $gap;
+    margin-bottom: $gap;
+    font-weight: normal;
+    font-size: clamp(18px, 2vw, 1.75em);
+    user-select: none;
   }
 
   table {
     width: 100%;
     border-collapse: collapse;
+    table-layout: fixed;
 
-    tr.row {
-      &_hovered {
-        td:not(.no-border) {
-          background-color: #deebf4;
+    .row {
+      cursor: pointer;
 
-          &:has(.checkpoint) {
-            background-color: #f5f6fa;
+      .cell {
+        padding: 1em 1.5em;
+        transition: background-color 200ms ease-in-out;
+        width: auto;
+        border: 1px solid rgb(150 150 150 / 30%);
+        vertical-align: middle;
+        min-height: 3em;
+
+        &,
+        p {
+          font-size: clamp(10px, 2vw, 16px);
+          line-height: 1.5;
+          user-select: none;
+        }
+      }
+
+      .cell-checkpoint {
+        $size: 3.5em;
+
+        line-height: 1;
+        color: $color_true_primary;
+        font-weight: bold;
+        text-align: center;
+        padding: 0;
+        min-width: $size;
+        width: $size;
+        height: $size;
+      }
+
+      &.row_hovered {
+        .cell {
+          background-color: $table_row_hovered;
+        }
+      }
+
+      &.row_selected {
+        .cell {
+          background-color: $color_true_secondary;
+        }
+      }
+
+      &.row_selected.row_hovered {
+        .cell {
+          background-color: $table_row_selected_hovered;
+        }
+      }
+
+      &:not(.row_selected) {
+        .cell-checkpoint {
+          p {
+            display: none;
           }
         }
       }
 
-      &_selected {
-        td:not(.no-border) {
-          background-color: $color_true_secondary;
-
-          &:has(.checkpoint) {
-            background-color: #f5f6fa;
-          }
-        }
+      .cell-th {
+        text-align: center;
+        white-space: nowrap;
+        padding: 6px;
       }
 
       p {
         margin: 0;
-      }
-
-      th {
-        text-align: center;
-        white-space: nowrap;
-        padding: 6px;
-
-        &:first-child {
-          border: none;
-        }
-      }
-
-      td {
-        vertical-align: top;
-        padding: 4px;
-        transition: background-color 0.5s ease-in-out;
-
-        &:has(.checkpoint) {
-          height: 100%;
-          width: 60px;
-          border: none;
-        }
-
-        &.no-border {
-          border: none;
-          width: 0;
-        }
-      }
-
-      &_mobile {
-        td {
-          &:has(.checkpoint) {
-            height: 80px;
-            width: 100%;
-
-            .checkpoint {
-              width: calc(100% - 10px);
-            }
-          }
-        }
-      }
-
-      td,
-      th {
-        width: auto;
-        border: 1px solid black;
-      }
-
-      th,
-      td p,
-      td p b {
-        font-size: clamp(10px, 2vw, 14px);
       }
     }
   }

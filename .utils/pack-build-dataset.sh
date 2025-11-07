@@ -1,6 +1,6 @@
 #!/bin/sh
 # @desc Pack publish folder
-# @changed 2025.08.26, 16:09
+# @changed 2025.11.08, 01:23
 
 # If less than 2 args
 if [ $# -lt 1 ]; then
@@ -47,6 +47,10 @@ UPDATE_FILE() {
   echo "Updated"
 }
 
+ARCFOLDER="!ARC"
+
+mkdir -p "$ARCFOLDER"
+
 for DATASET in $DATASETS; do
   echo "Processing dataset $DATASET..."
   ARCNAME="$PRJNAME-$DATASET-v.$VERSION-$TIMETAG.zip"
@@ -59,7 +63,7 @@ for DATASET in $DATASETS; do
 
   cd "$BUILD_FOLDER" && \
     pwd && \
-    zip -r "../$ARCNAME" * -x "*_" -x "*.swp"
+    zip -r "../$ARCFOLDER/$ARCNAME" * -x "*_" -x "*.swp"
     cd .. && \
     echo OK
 done

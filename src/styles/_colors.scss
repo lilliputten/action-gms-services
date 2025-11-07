@@ -15,3 +15,8 @@ $color_orange_secondary: color.adjust(#f49911, $lightness: 10%);
 $color_default: #d9dce3;
 $color_current: #2d3039;
 $color_gray: #e8e8e8;
+
+$main_bg_color: #f5f6fa;
+$table_row_hovered: #deebf4;
+// $table_row_selected_hovered: color.scale(color.mix($table_row_hovered, $color_true_secondary), $lightness: -5%);
+$table_row_selected_hovered: color.scale($color_true_secondary, $lightness: -5%);

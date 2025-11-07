@@ -2,7 +2,24 @@
 
 ## Build info (auto-generated)
 
-- Project info: v.0.0.0 / 2025.11.07 20:38:33 +0300
+- Project info: v.0.0.1 / 2025.11.08 01:12:04 +0300
+
+## Datasets
+
+- employee-training: Обучение сотрудников
+- medical-waste-and-sanitation: Медотходы и санэпидрежим
+- medicines-and-medical-products: Лекарства и медизделия
+
+## App structure
+
+See datasets definitions in the `src/datasets` folder.
+
+See datasets definitions in the following files:
+
+- `src/datasets/types/TDatasetId.ts`
+- `.utils/pack-builds.sh`.
+- `src/datasets/datasets.md`
+- `src/datasets/index.ts`
 
 ## Resources
 
@@ -21,27 +38,6 @@ All application links:
 - https://action-gms-services.vercel.app/?employee-training
 - https://action-gms-services.vercel.app/?medical-waste-and-sanitation
 - https://action-gms-services.vercel.app/?medicines-and-medical-products
-
-## Datasets
-
-- employee-training: Обучение сотрудников
-- medical-waste-and-sanitation: Медотходы и санэпидрежим
-- medicines-and-medical-products: Лекарства и медизделия
-
-employee-training
-medical-waste-and-sanitation
-medicines-and-medical-products
-
-## App structure
-
-See datasets definitions in the `src/datasets` folder.
-
-See datasets definitions in the following files:
-
-- `src/datasets/types/TDatasetId.ts`
-- `.utils/pack-builds.sh`.
-- `src/datasets/datasets.md`
-- `src/datasets/index.ts`
 
 ## Available Scripts
 

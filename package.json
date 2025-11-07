@@ -1,9 +1,9 @@
 {
   "name": "action-gms-services",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "author": "lilliputten@gmail.com",
   "license": "ISC",
-  "timestamp": "2025.11.07 20:38:33 +0300",
+  "timestamp": "2025.11.08 01:12:04 +0300",
   "changed": "2025.11.07, 19:41",
   "main": "src/index.tsx",
   "private": true,

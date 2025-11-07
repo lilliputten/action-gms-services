@@ -1,36 +1,22 @@
 import React from 'react';
+import classNames from 'classnames';
 
+import { isDev } from '@/config';
 import { TDataItem } from '@/datasets/types';
 
 import { Cell } from './Cell';
-import { Checkpoint } from './Checkpoint';
 
 interface TRowProps {
   item: TDataItem;
   setActiveItem: (setItem: TDataItem, isActive: boolean) => void;
-  windowWidth: number;
+  // windowWidth: number;
 }
-export function Row({ item, setActiveItem, windowWidth }: TRowProps) {
+
+export function Row({ item, setActiveItem }: TRowProps) {
+  const { isActive } = item;
   const [rowHovered, setRowHovered] = React.useState<boolean>(false);
 
-  const rowClassName = React.useMemo(
-    () =>
-      [
-        // Classes list...
-        'row',
-        rowHovered === true && 'row_hovered',
-        item.isActive && 'row_selected',
-        windowWidth <= 500 && 'row_mobile',
-      ]
-        .filter(Boolean)
-        .join(' '),
-    [
-      // Class dependencies...
-      rowHovered,
-      item,
-      windowWidth,
-    ],
-  );
+  // const [enabled, setEnabled] = React.useState<boolean>(false);
 
   function handleHover(value: boolean) {
     setRowHovered(value);
@@ -40,32 +26,34 @@ export function Row({ item, setActiveItem, windowWidth }: TRowProps) {
     setActiveItem(item, value);
   }
 
-  if (windowWidth >= 500) {
-    return (
-      <tr className={rowClassName}>
-        <td>
-          <Checkpoint onHover={handleHover} onActive={handleActive} />
-        </td>
-        {item.columns.map((item, key: number) => (
-          <Cell key={key} element={item} no={key} />
-        ))}
-      </tr>
-    );
-  } else {
-    return (
-      <>
-        <tr className={rowClassName}>
-          <td className="no-border"></td>
-          {item.columns.map((item, key: number) => (
-            <Cell key={key} element={item} no={key} />
-          ))}
-        </tr>
-        <tr className={rowClassName}>
-          <td colSpan={item.columns.length + 1}>
-            <Checkpoint onHover={handleHover} onActive={handleActive} />
-          </td>
-        </tr>
-      </>
-    );
+  function handleClick() {
+    // setEnabled(!isActive);
+    handleActive(!isActive);
   }
+
+  return (
+    <tr
+      className={classNames(
+        isDev && '__Row', // DEBUG
+        'row',
+        rowHovered === true && 'row_hovered',
+        isActive && 'row_selected',
+        // enabled && 'row_enabled',
+        // windowWidth <= 500 && 'row_mobile',
+      )}
+      onClick={handleClick}
+      onMouseEnter={() => setRowHovered(true)}
+      onMouseLeave={() => setRowHovered(false)}
+    >
+      <td className="cell cell-checkpoint">
+        <p>✓</p>
+        {/*
+        <Checkpoint onHover={handleHover} onActive={handleActive} />
+        */}
+      </td>
+      {item.columns.map((item, key: number) => (
+        <Cell key={key} element={item} no={key} />
+      ))}
+    </tr>
+  );
 }
