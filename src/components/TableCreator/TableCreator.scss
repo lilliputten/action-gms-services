@@ -1,0 +1,108 @@
+@use '/src/styles/colors' as *;
+
+.table-creator {
+  .downloadButton {
+    display: block;
+    text-align: center;
+    margin-left: 10px;
+    outline: none;
+    border: none;
+    background-color: $color_blue_primary;
+    width: calc(100% - 10px);
+    margin-top: 20px;
+    color: white;
+    padding: 20px;
+    font-size: 18px;
+    border-radius: 12px;
+    transition: all 250ms ease-in-out;
+    text-decoration: none;
+
+    &:hover {
+      filter: brightness(1.1);
+      cursor: pointer;
+    }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+
+    tr.row {
+      &_hovered {
+        td:not(.no-border) {
+          background-color: #deebf4;
+
+          &:has(.checkpoint) {
+            background-color: #f5f6fa;
+          }
+        }
+      }
+
+      &_selected {
+        td:not(.no-border) {
+          background-color: $color_true_secondary;
+
+          &:has(.checkpoint) {
+            background-color: #f5f6fa;
+          }
+        }
+      }
+
+      p {
+        margin: 0;
+      }
+
+      th {
+        text-align: center;
+        white-space: nowrap;
+        padding: 6px;
+
+        &:first-child {
+          border: none;
+        }
+      }
+
+      td {
+        vertical-align: top;
+        padding: 4px;
+        transition: background-color 0.5s ease-in-out;
+
+        &:has(.checkpoint) {
+          height: 100%;
+          width: 60px;
+          border: none;
+        }
+
+        &.no-border {
+          border: none;
+          width: 0;
+        }
+      }
+
+      &_mobile {
+        td {
+          &:has(.checkpoint) {
+            height: 80px;
+            width: 100%;
+
+            .checkpoint {
+              width: calc(100% - 10px);
+            }
+          }
+        }
+      }
+
+      td,
+      th {
+        width: auto;
+        border: 1px solid black;
+      }
+
+      th,
+      td p,
+      td p b {
+        font-size: clamp(10px, 2vw, 14px);
+      }
+    }
+  }
+}

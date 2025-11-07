@@ -1,0 +1,17 @@
+@use 'sass:color';
+
+$color_true_primary: #35c15e;
+$color_true_secondary: #e3f3e8;
+
+$color_false_primary: #ec2537;
+$color_false_secondary: #f3e3e3;
+
+$color_blue_primary: #0095ff;
+$color_blue_secondary: #bfd9ec;
+
+$color_orange_primary: #f49911;
+$color_orange_secondary: color.adjust(#f49911, $lightness: 10%);
+
+$color_default: #d9dce3;
+$color_current: #2d3039;
+$color_gray: #e8e8e8;

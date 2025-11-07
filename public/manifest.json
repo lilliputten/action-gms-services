@@ -1,0 +1,8 @@
+{
+  "short_name": "action-gms-services",
+  "name": "Action gms services PDF file generator",
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#000000",
+  "background_color": "#ffffff"
+}
