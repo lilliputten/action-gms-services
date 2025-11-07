@@ -6,6 +6,8 @@
 
 ## Resources
 
+- Original application: https://action-table-file-creator.vercel.app/
+
 - Repository: https://github.com/lilliputten/action-gms-services/
 
 Vercel:

@@ -1,8 +1,10 @@
 import './TableCreator.scss';
 
 import React from 'react';
+import cn from 'classnames';
 
-import { TDataItem } from '@/datasets/types';
+import { isDev } from '@/config';
+import { columnTitles, showTableHeader, TDataItem } from '@/datasets/types';
 import { TDataset } from '@/datasets/types/TDataset';
 
 import { DownloadPdfFile } from '../DownloadPdfFile';
@@ -44,16 +46,23 @@ export function TableCreator({ dataset }: TTableCreatorProps) {
   };
 
   return (
-    <div className="table-creator">
+    <div
+      className={cn(
+        isDev && '__TableCreator', // DEBUG
+        'table-creator',
+      )}
+    >
       <table>
-        <thead>
-          <tr className="row">
-            <th></th>
-            <th>Документ</th>
-            <th>Что изменилось</th>
-            <th>Для кого актуально</th>
-          </tr>
-        </thead>
+        {showTableHeader && (
+          <thead>
+            <tr className="row">
+              <th></th>
+              {columnTitles.map((columnTitle, idx) => (
+                <th key={`column-${idx}`}>{columnTitle}</th>
+              ))}
+            </tr>
+          </thead>
+        )}
         <tbody>
           {items.map((dataRow, key) => (
             <Row key={key} item={dataRow} setActiveItem={setActiveItem} windowWidth={windowWidth} />
