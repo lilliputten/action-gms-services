@@ -84,6 +84,14 @@ module.exports = /**
     module: {
       rules: [
         {
+          test: /\.(png|jpe?g|gif|svg|webp)$/i, // Match image file extensions
+          type: 'asset/resource', // Treat these as separate assets to be emitted
+          generator: {
+            // Define the output filename pattern
+            filename: 'assets/[name]-[contenthash:8][ext]',
+          },
+        },
+        {
           test: /\.tsx?$/,
           loader: 'ts-loader',
         },

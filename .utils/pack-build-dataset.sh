@@ -47,7 +47,7 @@ UPDATE_FILE() {
   echo "Updated"
 }
 
-ARCFOLDER="!ARC"
+ARCFOLDER="!ARC/${TIMETAG}"
 
 mkdir -p "$ARCFOLDER"
 

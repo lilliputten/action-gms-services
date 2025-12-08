@@ -5,6 +5,9 @@ import classNames from 'classnames';
 import { isDev } from '@/config';
 import { TDataItem } from '@/datasets/types';
 
+import pdfSvg from './assets/pdf.svg';
+import spinnerSvg from './assets/spinner.svg';
+
 // Font.register({ family: 'Roboto-Black', src: require('/static/fonts/roboto/Roboto-Black.ttf') });
 // Font.register({ family: 'Roboto-BlackItalic', src: require('/static/fonts/roboto/Roboto-BlackItalic.ttf')});
 Font.register({
@@ -68,7 +71,7 @@ interface TDownloadPdfFileProps {
   data: TDataItem[];
 }
 
-const bulletPrefix = '· ';
+// const bulletPrefix = '· ';
 const bulletRegExp = /^([·-] )/;
 const emphRegExp = /^(.+?:)/;
 
@@ -168,9 +171,9 @@ export function DownloadPdfFile(props: TDownloadPdfFileProps) {
       }) => (
         <span className={classNames('button-content', loading && 'disabled loading')}>
           <span className="icon">
-            <img className="download" src="/icons/pdf.svg" height="32" />
+            <img className="download" src={pdfSvg} height="32" />
             <span className="loading">
-              <img className="animation-spin" src="/icons/spinner.svg" height="24" />
+              <img className="animation-spin" src={spinnerSvg} height="24" />
             </span>
           </span>
           <span className="text">Скачать</span>

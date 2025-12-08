@@ -2,7 +2,7 @@
 
 ## Build info (auto-generated)
 
-- Project info: v.0.0.1 / 2025.11.08 01:12:04 +0300
+- Project info: v.0.0.2 / 2025.12.08 19:42:43 +0300
 
 ## Datasets
 
@@ -23,8 +23,6 @@ See datasets definitions in the following files:
 
 ## Resources
 
-- Original application: https://action-table-file-creator.vercel.app/
-
 - Repository: https://github.com/lilliputten/action-gms-services/
 
 Vercel:
@@ -38,6 +36,8 @@ All application links:
 - https://action-gms-services.vercel.app/?employee-training
 - https://action-gms-services.vercel.app/?medical-waste-and-sanitation
 - https://action-gms-services.vercel.app/?medicines-and-medical-products
+
+- Original application (bootstrapped from): https://action-table-file-creator.vercel.app/
 
 ## Available Scripts
 

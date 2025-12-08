@@ -5,6 +5,7 @@ import appContext from '@/context/appContext';
 import { datasets } from '@/datasets';
 import { dataSetIds, defaultDatasetId, TDatasetId } from '@/datasets/types/TDatasetId';
 
+import { versionInfo } from './config';
 import { TDataset } from './datasets/types/TDataset';
 
 declare global {
@@ -26,9 +27,10 @@ function App() {
         datasetId = search;
       }
     }
-    console.log('[App:datasetId]', datasetId);
+    console.log('[App] action-gms-services', versionInfo, '/ dataset:', datasetId);
     return datasetId;
   }, []);
+
   const dataset: TDataset = datasets[datasetId];
 
   return (
